@@ -198,29 +198,261 @@
   }
 }
 
-/* The one authored entrance: the product screen slides in beside the headline. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-screen {
-    animation: screen-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-  @keyframes screen-in {
-    from {
-      clip-path: inset(0 0 0 14% round 16px);
-      transform: translateX(32px);
-    }
-    to {
-      clip-path: inset(0 0 0 0 round 16px);
-      transform: none;
-    }
+/* --------------------------------------------------------------- the deck */
+.deck-field {
+  background: var(--field);
+  color: var(--on-field);
+  transition:
+    background-color 0.5s,
+    color 0.3s;
+}
+.deck-field :focus-visible {
+  outline-color: currentColor;
+}
+.btn-field {
+  background: var(--on-field);
+  color: var(--field);
+}
+.btn-field:hover {
+  opacity: 0.88;
+}
+.btn-field-quiet,
+.deck-btn {
+  border: 1px solid currentColor;
+}
+.btn-field-quiet:hover,
+.deck-btn:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.deck-btn {
+  display: grid;
+  height: 52px;
+  width: 52px;
+  place-items: center;
+  border-radius: 50%;
+  transition:
+    background-color 0.18s,
+    transform 0.12s;
+}
+.deck-btn:active {
+  transform: scale(0.92);
+}
+.deck {
+  position: relative;
+  width: min(72vw, 360px);
+  aspect-ratio: 0.72;
+}
+@media (min-width: 1024px) {
+  .deck {
+    width: min(27vw, 360px, calc((100svh - 290px) * 0.72));
+    min-width: 250px;
   }
 }
+.deck li {
+  position: absolute;
+  inset: 0;
+  height: fit-content;
+  border-radius: 22px;
+  background: #ffffff;
+  padding: 8px;
+  color: #111318;
+  box-shadow:
+    0 1px 2px rgb(17 19 24 / 0.12),
+    0 18px 40px -18px rgb(17 19 24 / 0.5);
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.08),
+    opacity 0.25s;
+  /* the page still scrolls up and down from a card */
+  touch-action: pan-y;
+  user-select: none;
+}
+.deck li[data-depth='0'] {
+  cursor: grab;
+}
+.deck li[data-depth='0']:active {
+  cursor: grabbing;
+}
+.deck li[data-depth='1'] {
+  transform: translate(7%, 1.5%) rotate(5deg);
+}
+.deck li[data-depth='2'] {
+  transform: translate(-7%, 2.5%) rotate(-6deg);
+}
+.deck li[data-depth='3'] {
+  opacity: 0;
+  transform: translateY(3%) scale(0.94);
+}
+.deck li[data-leaving] {
+  transition:
+    transform 0.26s ease-in,
+    opacity 0.26s ease-in;
+  opacity: 0;
+}
+.deck li[data-leaving='-1'] {
+  transform: translateX(-130%) rotate(-18deg);
+}
+.deck li[data-leaving='1'] {
+  transform: translateX(130%) rotate(18deg);
+}
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .lift {
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+/* --------------------------------------------------------------- the demos */
+.pick {
+  position: relative;
+  display: inline-block;
+  border-bottom: 3px solid currentColor;
+  color: #9db1ff;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+.pick:hover {
+  color: #c4d0ff;
+}
+.pick:focus-within {
+  border-radius: 4px;
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+.pick select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+  opacity: 0;
+  font-size: 18px;
+  color: #111318;
+  background: #ffffff;
+}
+/* the land fades out instead of stopping at the edge of the drawing */
+.event-map path {
+  mask-image:
+    linear-gradient(to right, transparent, #000 22% 84%, transparent), linear-gradient(to bottom, transparent, #000 22%);
+  mask-composite: intersect;
+}
+.event-map text {
+  fill: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: #16181d;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.event-map g {
+  transition: opacity 0.25s;
+}
+.event-map .dot {
+  fill: #2f5bff;
+  fill-opacity: 0.85;
+  transition: transform 0.55s cubic-bezier(0.2, 1.1, 0.3, 1.15);
+}
+.ask,
+.round {
+  background: rgb(255 255 255 / 0.6);
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    transform 0.12s;
+}
+.ask {
+  min-height: 44px;
+  border-radius: 12px;
+  padding: 8px 16px;
+  text-align: start;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.ask:hover,
+.round:hover {
+  background: #ffffff;
+}
+.ask[aria-pressed='true'] {
+  background: #111318;
+  color: #ffffff;
+}
+.round {
+  display: grid;
+  height: 46px;
+  width: 46px;
+  place-items: center;
+  border-radius: 50%;
+}
+.ask:active,
+.round:active {
+  transform: scale(0.95);
+}
+.spin {
+  border: 3px solid #d5d8e0;
+  border-top-color: #2f5bff;
+}
+
+/* --------------------------------------------------------------- the list */
+.follow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 300px;
+  height: 290px;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.follow img {
+  opacity: 0;
+  scale: 0.9;
+  box-shadow: 0 18px 40px -18px rgb(17 19 24 / 0.6);
+  transition:
+    opacity 0.2s,
+    scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.follow img[data-on='true'] {
+  opacity: 1;
+  scale: 1;
+}
+@media (hover: none) {
+  .follow {
+    display: none;
   }
-  .group:hover .lift {
-    transform: translateY(-6px);
+}
+.more-row h3 {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ------------------------------------------------- the theme spreads out */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .more-row:hover h3 {
+    transform: translateX(10px);
+  }
+  .wear {
+    animation: wear 0.38s cubic-bezier(0.2, 0.9, 0.25, 1.1);
+  }
+  @keyframes wear {
+    from {
+      transform: translateX(46px);
+      opacity: 0;
+    }
+  }
+  .pop {
+    animation: pop 0.3s cubic-bezier(0.2, 1.2, 0.4, 1.2);
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.4);
+    }
+  }
+  .spin {
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(1turn);
+    }
   }
 }
 

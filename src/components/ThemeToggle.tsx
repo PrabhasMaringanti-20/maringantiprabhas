@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import Icon from './Icon';
 
 type Theme = 'light' | 'dark';
@@ -22,9 +22,27 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
     setReady(true);
   }, []);
 
-  function toggle() {
+  function toggle(e: MouseEvent<HTMLButtonElement>) {
     const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
+    const root = document.documentElement;
+    const apply = () => root.setAttribute('data-theme', next);
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm || !document.startViewTransition) apply();
+    else {
+      // the new theme opens as a circle from the button
+      const b = e.currentTarget.getBoundingClientRect();
+      const at = `${b.left + b.width / 2}px ${b.top + b.height / 2}px`;
+      const reach = Math.hypot(window.innerWidth, window.innerHeight);
+      document
+        .startViewTransition(apply)
+        .ready.then(() =>
+          root.animate(
+            { clipPath: [`circle(0 at ${at})`, `circle(${reach}px at ${at})`] },
+            { duration: 550, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' },
+          ),
+        )
+        .catch(() => {});
+    }
     try {
       localStorage.setItem('theme', next);
     } catch {

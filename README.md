@@ -1,7 +1,7 @@
 # Maringanti Prabhas — Portfolio
 
-The source of my personal site: a home page that leads with product screens, and one page per
-project with the problem, what I built, how it works and real screenshots.
+The source of my personal site: a home page with a deck of projects to swipe through and
+three small playable demos, and one page per project with the problem, what I built, how it works and real screenshots.
 
 **Live:** https://maringantiprabhas.vercel.app
 
@@ -49,12 +49,16 @@ All content is typed and lives in one place per concern:
 
 1. Put its screenshots in `public/projects` as WebP.
 2. Add an entry to `src/data/projects.ts`. Use `tier: 'more'` for the list. The three `lead`
-   projects have hand-set pictures in `src/components/Work.tsx`.
-3. Set `liveUrl` and `githubUrl` only when they are public.
+   projects each have a demo in `src/components/demos`.
+3. To put it in the opening deck, add a line with its colour to `src/data/deck.ts`.
+4. Set `liveUrl` and `githubUrl` only when they are public.
 
 ## Design
 
-White page, one blue, colour in the project panels. Both themes are CSS variables in
+White page, one blue, and a full field of colour behind the opening deck that changes with the card
+on top. The demos run on fixed data in the browser: the event counts in `src/data/event-demo.ts` are
+a snapshot, and the AI Helpdesk check is scripted. Everything that can be swiped also has buttons.
+Both themes are CSS variables in
 `src/app/globals.css`. Dark follows the system unless the visitor chooses a theme.
 
 The layout is checked at 320, 360, 390, 768, 1024 and 1440 px with no sideways scroll, and every
