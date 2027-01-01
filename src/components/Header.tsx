@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { navLinks, site } from '@/lib/site';
 import Icon from './Icon';
@@ -8,6 +9,8 @@ import ThemeToggle from './ThemeToggle';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [here, setHere] = useState('');
+  const path = usePathname();
   const header = useRef<HTMLElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
@@ -29,6 +32,24 @@ export default function Header() {
     };
   }, [open]);
 
+  // marks the section in the middle of the screen
+  useEffect(() => {
+    setHere('');
+    const seen = new IntersectionObserver(
+      (entries) =>
+        entries.forEach(({ isIntersecting, target }) =>
+          setHere((now) => (isIntersecting ? target.id : now === target.id ? '' : now)),
+        ),
+      { rootMargin: '-50% 0px -50% 0px' },
+    );
+    if (path === '/')
+      navLinks.forEach(({ href }) => {
+        const section = document.getElementById(href.slice(2));
+        if (section) seen.observe(section);
+      });
+    return () => seen.disconnect();
+  }, [path]);
+
   return (
     <header ref={header} className="sticky top-0 z-40 bg-bg">
       <div className="shell flex h-[72px] items-center justify-between gap-4">
@@ -47,7 +68,8 @@ export default function Header() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="flex min-h-11 items-center rounded-[10px] px-3.5 text-[16px] transition-colors hover:bg-hover"
+                    aria-current={here === l.href.slice(2) ? 'location' : undefined}
+                    className="flex min-h-11 items-center px-3.5 text-[16px] text-ink-2 transition-colors hover:text-ink aria-[current]:text-ink"
                   >
                     {l.label}
                   </Link>

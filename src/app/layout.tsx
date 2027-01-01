@@ -57,15 +57,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#111318' },
-  ],
+  themeColor: '#0c0c0c',
 };
 
 /**
  * Applies the stored theme before first paint so a returning visitor who chose
- * dark never sees a white flash. Kept tiny and inline on purpose.
+ * light never sees a black flash. Kept tiny and inline on purpose.
  */
 const themeInit = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`;
 

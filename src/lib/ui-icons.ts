@@ -1,6 +1,7 @@
 /** Interface icons from Lucide (ISC licence): 24x24 grid, drawn as strokes. */
 export const UI = {
   menu: 'M4 8h16M4 16h16',
+  plus: 'M12 5v14M5 12h14',
   close: 'M18 6 6 18M6 6l12 12',
   arrowRight: 'M5 12h14M12 5l7 7-7 7',
   arrowLeft: 'M19 12H5M12 19l-7-7 7-7',

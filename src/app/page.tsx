@@ -1,15 +1,17 @@
 import About from '@/components/About';
 import Experience from '@/components/Experience';
 import Hero from '@/components/Hero';
-import Work from '@/components/Work';
+import Projects from '@/components/Projects';
+import Recognition from '@/components/Recognition';
 
 export default function Page() {
   return (
     <main id="main">
       <Hero />
-      <Work />
-      <Experience />
       <About />
+      <Projects />
+      <Experience />
+      <Recognition />
     </main>
   );
 }

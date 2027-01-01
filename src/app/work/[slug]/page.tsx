@@ -3,7 +3,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Icon from '@/components/Icon';
-import { panelClass } from '@/components/panels';
 import { getProject, projects, type Screen } from '@/data/projects';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -80,7 +79,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <main id="main">
       <div className="shell pt-4 md:pt-8">
-        <Link href="/#work" className="text-link">
+        <Link href="/#projects" className="text-link">
           <Icon name="arrowLeft" />
           All projects
         </Link>
@@ -131,7 +130,7 @@ export default async function ProjectPage({ params }: Props) {
       {opening.length > 0 && (
         <div className="shell mt-10 md:mt-14">
           <div
-            className={`flex flex-wrap items-start justify-center gap-3 rounded-[20px] p-4 sm:gap-6 sm:flex-nowrap sm:p-8 md:gap-10 md:p-14 ${panelClass[project.panel]}`}
+            className={`flex flex-wrap items-start justify-center gap-3 rounded-[20px] p-4 sm:gap-6 sm:flex-nowrap sm:p-8 md:gap-10 md:p-14 bg-card`}
           >
             {opening.map((s, i) => (
               <FullSize

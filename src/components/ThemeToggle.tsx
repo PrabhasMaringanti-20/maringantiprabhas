@@ -6,15 +6,13 @@ import Icon from './Icon';
 type Theme = 'light' | 'dark';
 
 function currentTheme(): Theme {
-  const pinned = document.documentElement.getAttribute('data-theme');
-  if (pinned === 'dark' || pinned === 'light') return pinned;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 }
 
 export default function ThemeToggle({ className = '' }: { className?: string }) {
-  // Rendered light-first on the server; corrected on mount so the markup the
-  // server sends is always stable.
-  const [theme, setTheme] = useState<Theme>('light');
+  // Rendered dark on the server; corrected on mount so the markup the server
+  // sends is always stable.
+  const [theme, setTheme] = useState<Theme>('dark');
   const [ready, setReady] = useState(false);
 
   useEffect(() => {

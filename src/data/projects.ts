@@ -17,18 +17,16 @@ export type Screen = {
   height: number;
 };
 
-export type Panel = 'night' | 'lilac' | 'butter' | 'sand' | 'mist';
+/** The picture on the ring, and the part of it to keep when it is cropped. */
+export type Cover = { screen: Screen; focus: string };
 
 export type Project = {
   slug: string;
   title: string;
   /** one short line, used on the home page and under the title */
   line: string;
-  /** `lead` projects get a large picture on the home page */
-  tier: 'lead' | 'more';
   /** the few technologies worth naming in a list row */
   stack: string;
-  panel: Panel;
   overview: string;
   problem: string;
   solution: string;
@@ -42,6 +40,8 @@ export type Project = {
   /** the first one or two screens open the project page */
   screens: Screen[];
   caption?: string;
+  /** without one the ring shows the name instead */
+  cover?: Cover;
 };
 
 const web = (name: string, alt: string): Screen => ({
@@ -79,11 +79,13 @@ const poster = (name: string, alt: string): Screen => ({
 export const projects: Project[] = [
   {
     slug: 'eventradar-india',
+    cover: {
+      screen: phoneHd('eventradar-phone-discover', 'EventRadar discover screen on a phone'),
+      focus: 'top',
+    },
     title: 'EventRadar India',
     line: 'Tech events and hackathons across India, collected every two hours',
-    tier: 'lead',
     stack: 'React, TypeScript, Python',
-    panel: 'night',
     overview:
       'Pick a day, a city and a kind of event, and EventRadar shows what is on. Register always opens the event’s own page.',
     problem:
@@ -116,11 +118,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'ai-helpdesk',
+    cover: {
+      screen: helpdesk('chat', 'An AI Helpdesk answer with its sources'),
+      focus: '67% 0',
+    },
     title: 'AI Helpdesk',
     line: 'A support assistant that checks each answer against its sources before you see it',
-    tier: 'lead',
     stack: 'LangGraph, FastAPI, PostgreSQL',
-    panel: 'lilac',
     overview:
       'Most AI chatbot demos are one model call in a text box. This one is built around what makes an answer trustworthy: grounded retrieval, a separate check, and a gate that decides between answering, searching wider and handing off to a person.',
     problem:
@@ -153,11 +157,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'wardrobe-mirror',
+    cover: {
+      screen: wardrobe('mirror', 'Wardrobe Mirror dressing a body outline'),
+      focus: 'top',
+    },
     title: 'Wardrobe Mirror',
     line: 'Mix your own clothes on a body outline before you dress. Works fully offline',
-    tier: 'lead',
     stack: 'Kotlin, Jetpack Compose, Room',
-    panel: 'butter',
     overview:
       'Photograph your clothes, swipe through combinations on an outline and save the outfits you like. Everything stays on the phone.',
     problem:
@@ -191,11 +197,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'namaste',
+    cover: {
+      screen: phone('namaste-chat', 'A chat in Namaste'),
+      focus: 'top',
+    },
     title: 'Namaste',
     line: 'A private chat app that installs from the browser',
-    tier: 'more',
     stack: 'React, Socket.io, SQLite',
-    panel: 'sand',
     overview:
       'A chat app for a small circle of people, in English and Telugu. It opens from the home screen like any other app, with no app store in between.',
     problem:
@@ -223,11 +231,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'vet-ai',
+    cover: {
+      screen: { src: '/projects/vet-ai-idea.webp', alt: 'The VET-AI idea form', width: 2394, height: 1758 },
+      focus: '0 0',
+    },
     title: 'VET-AI',
     line: 'Tests a business idea against live web results',
-    tier: 'more',
     stack: 'FastAPI, Gemini, React',
-    panel: 'mist',
     overview:
       'VET-AI finds evidence before it gives an opinion. It searches the web for real competitors, then grades the idea in one of three tones, from supportive to skeptical.',
     problem:
@@ -262,9 +272,7 @@ export const projects: Project[] = [
     slug: 'royalbank',
     title: 'RoyalBank',
     line: 'Bank onboarding with separate KYC and compliance roles',
-    tier: 'more',
     stack: 'ASP.NET Core, SQL Server',
-    panel: 'mist',
     overview:
       'RoyalBank models customer onboarding the way a bank structures it: separate KYC, compliance and admin roles, tracked documents, risk profiles that decide routing, and an audit log behind it all.',
     problem:
@@ -291,11 +299,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'movie-post-studio',
+    cover: {
+      screen: poster('duotone', 'A film review poster'),
+      focus: 'top',
+    },
     title: 'Movie Post Studio',
     line: 'Turns a film review into a ready-to-post image',
-    tier: 'more',
     stack: 'Next.js, SQLite, Ollama',
-    panel: 'night',
     overview:
       'Type or speak a review and get a finished poster and caption for an Instagram movie account. Nothing is published for you: you approve it, then post it yourself.',
     problem:
@@ -326,11 +336,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'frame-os',
+    cover: {
+      screen: { src: '/projects/frame-growth.webp', alt: 'A frame from a FRAME OS video', width: 1080, height: 1920 },
+      focus: '50% 62%',
+    },
     title: 'FRAME OS',
     line: 'Makes short explainer videos from sourced figures',
-    tier: 'more',
     stack: 'Python, FFmpeg',
-    panel: 'sand',
     overview:
       'A private studio that runs on your own computer and builds a 60-second vertical explainer where every figure traces back to a source.',
     problem:
@@ -371,9 +383,7 @@ export const projects: Project[] = [
     slug: 'ai-mentor-hub',
     title: 'AI Mentor Hub',
     line: 'Tutoring and quizzes made from course material',
-    tier: 'more',
     stack: 'Node.js, Gemini, Firebase',
-    panel: 'mist',
     overview:
       'A learning platform where students ask questions in the context of their course and get quizzes generated from the same material. The first release was validated by student users at NIT Warangal.',
     problem:
@@ -397,7 +407,4 @@ export const projects: Project[] = [
     screens: [],
   },
 ];
-
-export const leadProjects = projects.filter((p) => p.tier === 'lead');
-export const moreProjects = projects.filter((p) => p.tier === 'more');
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

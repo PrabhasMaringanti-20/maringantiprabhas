@@ -22,17 +22,17 @@ export default async function Image() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '72px 80px',
-          backgroundColor: '#2F5BFF',
-          color: '#FFFFFF',
+          backgroundColor: '#0C0C0C',
+          color: '#F4F4F4',
           fontFamily: 'Satoshi',
         }}
       >
-        <div style={{ fontSize: 96, lineHeight: 1.04, letterSpacing: -3, maxWidth: 940 }}>
-          {site.headline}
+        <div style={{ fontSize: 168, lineHeight: 0.95, letterSpacing: -8 }}>
+          {site.name}
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 32 }}>
-          <span>{site.name}</span>
           <span>{site.role}</span>
+          <span>{site.location}</span>
         </div>
       </div>
     ),

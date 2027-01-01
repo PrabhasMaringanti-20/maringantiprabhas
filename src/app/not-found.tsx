@@ -10,7 +10,7 @@ export default function NotFound() {
         The link may be old, or the project may have moved.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/#work" className="btn btn-primary">
+        <Link href="/#projects" className="btn btn-primary">
           See all projects
         </Link>
         <Link href="/" className="btn btn-quiet">
