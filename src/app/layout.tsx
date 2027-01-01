@@ -15,6 +15,12 @@ const satoshi = localFont({
   ],
 });
 
+const clash = localFont({
+  variable: '--font-clash',
+  display: 'swap',
+  src: [{ path: './fonts/ClashDisplay-Semibold.woff2', weight: '600', style: 'normal' }],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -57,12 +63,15 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0c0c0c',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6f8ff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0e18' },
+  ],
 };
 
 /**
  * Applies the stored theme before first paint so a returning visitor who chose
- * light never sees a black flash. Kept tiny and inline on purpose.
+ * dark never sees a white flash. Kept tiny and inline on purpose.
  */
 const themeInit = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`;
 
@@ -108,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // The font variables must live on <html>: Tailwind resolves --font-sans
     // at :root, so a variable defined only on <body> would be
     // undefined at that point and the whole family would fall back to system.
-    <html lang="en" className={satoshi.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`${satoshi.variable} ${clash.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <script

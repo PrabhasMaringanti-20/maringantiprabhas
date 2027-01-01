@@ -51,12 +51,12 @@ export default function Header() {
   }, [path]);
 
   return (
-    <header ref={header} className="sticky top-0 z-40 bg-bg">
+    <header ref={header} className="glass sticky top-0 z-40">
       <div className="shell flex h-[72px] items-center justify-between gap-4">
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="flex min-h-11 items-center text-[18px] font-bold tracking-[-0.01em]"
+          className="flex min-h-11 items-center font-display text-[19px]"
         >
           {site.name}
         </Link>
@@ -69,7 +69,7 @@ export default function Header() {
                   <Link
                     href={l.href}
                     aria-current={here === l.href.slice(2) ? 'location' : undefined}
-                    className="flex min-h-11 items-center px-3.5 text-[16px] text-ink-2 transition-colors hover:text-ink aria-[current]:text-ink"
+                    className="flex min-h-11 items-center px-3.5 text-[16px] text-ink-2 transition-colors hover:text-ink aria-[current]:text-link"
                   >
                     {l.label}
                   </Link>
@@ -78,6 +78,9 @@ export default function Header() {
             </ul>
           </nav>
           <ThemeToggle />
+          <a href={site.resume} className="btn btn-ink ml-2 hidden md:inline-flex">
+            Resume
+          </a>
           <button
             ref={button}
             type="button"

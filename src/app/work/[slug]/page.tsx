@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Icon from '@/components/Icon';
+import { tones } from '@/components/tones';
 import { getProject, projects, type Screen } from '@/data/projects';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -86,7 +87,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <div className="mt-5 grid items-end gap-x-16 gap-y-6 md:mt-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div>
-            <h1 className="text-[clamp(40px,6vw,84px)] leading-[1.02] tracking-[-0.03em]">
+            <h1 className="text-[clamp(36px,5vw,68px)] leading-[1.04]">
               {project.title}
             </h1>
             <p className="mt-4 max-w-[36ch] text-[20px] text-ink-2 md:text-[24px] md:leading-[1.35]">
@@ -130,7 +131,7 @@ export default async function ProjectPage({ params }: Props) {
       {opening.length > 0 && (
         <div className="shell mt-10 md:mt-14">
           <div
-            className={`flex flex-wrap items-start justify-center gap-3 rounded-[20px] p-4 sm:gap-6 sm:flex-nowrap sm:p-8 md:gap-10 md:p-14 bg-card`}
+            className={`flex flex-wrap items-start justify-center gap-3 rounded-[28px] p-4 sm:gap-6 sm:flex-nowrap sm:p-8 md:gap-10 md:p-14 ${tones[project.slug]}`}
           >
             {opening.map((s, i) => (
               <FullSize

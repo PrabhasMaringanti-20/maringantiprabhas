@@ -1,12 +1,9 @@
 /** Real facts only, straight from the resume. */
-export type Credential = { title: string; detail: string };
+export type Credential = { icon: 'award' | 'cap' | 'book' | 'pen'; title: string; detail: string };
 
 export const credentials: Credential[] = [
-  {
-    title: 'B.Tech in Computer Science and Engineering',
-    detail: 'Vaagdevi College of Engineering (JNTU), 2021 to 2025, CGPA 8.00',
-  },
-  { title: 'Best Project Award', detail: 'Siemens Centre of Excellence, NIT Warangal' },
-  { title: 'AI for Everyone', detail: 'DeepLearning.AI on Coursera, taught by Andrew Ng' },
-  { title: 'IEEE Design Chair', detail: 'VCE Student Branch' },
+  { icon: 'award', title: 'Best Project Award', detail: 'Siemens Centre of Excellence, NIT Warangal' },
+  { icon: 'pen', title: 'IEEE Design Chair', detail: 'VCE Student Branch' },
+  { icon: 'book', title: 'AI for Everyone', detail: 'DeepLearning.AI, taught by Andrew Ng' },
+  { icon: 'cap', title: 'B.Tech, Computer Science', detail: 'Vaagdevi College of Engineering, 2021 to 2025, CGPA 8.00' },
 ];

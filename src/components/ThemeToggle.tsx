@@ -6,13 +6,15 @@ import Icon from './Icon';
 type Theme = 'light' | 'dark';
 
 function currentTheme(): Theme {
-  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  const pinned = document.documentElement.getAttribute('data-theme');
+  if (pinned === 'dark' || pinned === 'light') return pinned;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 export default function ThemeToggle({ className = '' }: { className?: string }) {
-  // Rendered dark on the server; corrected on mount so the markup the server
+  // Rendered light on the server; corrected on mount so the markup the server
   // sends is always stable.
-  const [theme, setTheme] = useState<Theme>('dark');
+  const [theme, setTheme] = useState<Theme>('light');
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -55,7 +57,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       onClick={toggle}
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      className={`grid h-11 w-11 flex-none place-items-center rounded-[10px] text-ink-2 transition-colors hover:bg-hover hover:text-ink ${className}`}
+      className={`grid h-11 w-11 flex-none place-items-center rounded-full text-ink-2 transition-colors hover:bg-hover hover:text-ink ${className}`}
     >
       {/* invisible until mounted so we never flash the wrong glyph */}
       <span className={ready ? 'opacity-100' : 'opacity-0'}>

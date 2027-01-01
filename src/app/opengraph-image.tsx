@@ -12,6 +12,8 @@ export default async function Image() {
   // only read at build time and never sent to the browser.
   const satoshi = await readFile(join(process.cwd(), 'src/app/og-fonts/Satoshi-Medium.ttf'));
 
+  const clash = await readFile(join(process.cwd(), 'src/app/og-fonts/ClashDisplay-Bold.ttf'));
+
   return new ImageResponse(
     (
       <div
@@ -22,20 +24,23 @@ export default async function Image() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '72px 80px',
-          backgroundColor: '#0C0C0C',
-          color: '#F4F4F4',
+          backgroundColor: '#2F5BFF',
+          color: '#FFFFFF',
           fontFamily: 'Satoshi',
         }}
       >
-        <div style={{ fontSize: 168, lineHeight: 0.95, letterSpacing: -8 }}>
-          {site.name}
+        <div style={{ fontFamily: 'Clash', fontSize: 118, lineHeight: 1, letterSpacing: -3, maxWidth: 900 }}>
+          {site.headline}
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 32 }}>
+          <span>{site.name}</span>
           <span>{site.role}</span>
-          <span>{site.location}</span>
         </div>
       </div>
     ),
-    { ...size, fonts: [{ name: 'Satoshi', data: satoshi, style: 'normal', weight: 500 }] },
+    { ...size, fonts: [
+        { name: 'Satoshi', data: satoshi, style: 'normal', weight: 500 },
+        { name: 'Clash', data: clash, style: 'normal', weight: 700 },
+      ] },
   );
 }

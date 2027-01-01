@@ -17,9 +17,6 @@ export type Screen = {
   height: number;
 };
 
-/** The picture on the ring, and the part of it to keep when it is cropped. */
-export type Cover = { screen: Screen; focus: string };
-
 export type Project = {
   slug: string;
   title: string;
@@ -40,8 +37,6 @@ export type Project = {
   /** the first one or two screens open the project page */
   screens: Screen[];
   caption?: string;
-  /** without one the ring shows the name instead */
-  cover?: Cover;
 };
 
 const web = (name: string, alt: string): Screen => ({
@@ -79,10 +74,6 @@ const poster = (name: string, alt: string): Screen => ({
 export const projects: Project[] = [
   {
     slug: 'eventradar-india',
-    cover: {
-      screen: phoneHd('eventradar-phone-discover', 'EventRadar discover screen on a phone'),
-      focus: 'top',
-    },
     title: 'EventRadar India',
     line: 'Tech events and hackathons across India, collected every two hours',
     stack: 'React, TypeScript, Python',
@@ -118,10 +109,6 @@ export const projects: Project[] = [
   },
   {
     slug: 'ai-helpdesk',
-    cover: {
-      screen: helpdesk('chat', 'An AI Helpdesk answer with its sources'),
-      focus: '67% 0',
-    },
     title: 'AI Helpdesk',
     line: 'A support assistant that checks each answer against its sources before you see it',
     stack: 'LangGraph, FastAPI, PostgreSQL',
@@ -157,10 +144,6 @@ export const projects: Project[] = [
   },
   {
     slug: 'wardrobe-mirror',
-    cover: {
-      screen: wardrobe('mirror', 'Wardrobe Mirror dressing a body outline'),
-      focus: 'top',
-    },
     title: 'Wardrobe Mirror',
     line: 'Mix your own clothes on a body outline before you dress. Works fully offline',
     stack: 'Kotlin, Jetpack Compose, Room',
@@ -197,10 +180,6 @@ export const projects: Project[] = [
   },
   {
     slug: 'namaste',
-    cover: {
-      screen: phone('namaste-chat', 'A chat in Namaste'),
-      focus: 'top',
-    },
     title: 'Namaste',
     line: 'A private chat app that installs from the browser',
     stack: 'React, Socket.io, SQLite',
@@ -231,10 +210,6 @@ export const projects: Project[] = [
   },
   {
     slug: 'vet-ai',
-    cover: {
-      screen: { src: '/projects/vet-ai-idea.webp', alt: 'The VET-AI idea form', width: 2394, height: 1758 },
-      focus: '0 0',
-    },
     title: 'VET-AI',
     line: 'Tests a business idea against live web results',
     stack: 'FastAPI, Gemini, React',
@@ -299,10 +274,6 @@ export const projects: Project[] = [
   },
   {
     slug: 'movie-post-studio',
-    cover: {
-      screen: poster('duotone', 'A film review poster'),
-      focus: 'top',
-    },
     title: 'Movie Post Studio',
     line: 'Turns a film review into a ready-to-post image',
     stack: 'Next.js, SQLite, Ollama',
@@ -336,10 +307,6 @@ export const projects: Project[] = [
   },
   {
     slug: 'frame-os',
-    cover: {
-      screen: { src: '/projects/frame-growth.webp', alt: 'A frame from a FRAME OS video', width: 1080, height: 1920 },
-      focus: '50% 62%',
-    },
     title: 'FRAME OS',
     line: 'Makes short explainer videos from sourced figures',
     stack: 'Python, FFmpeg',
