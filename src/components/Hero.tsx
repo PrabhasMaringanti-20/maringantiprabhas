@@ -28,10 +28,11 @@ export default function Hero() {
           className="hero-screen block w-[132%] overflow-hidden rounded-[16px] sm:w-[115%] lg:w-[138%]"
         >
           <Image
+            quality={90}
             src="/projects/eventradar-home.webp"
-            alt="EventRadar home page: I’m free on Saturday in all of India, show me anything"
-            width={1440}
-            height={900}
+            alt="EventRadar home page: I’m free tomorrow in all of India, show me anything"
+            width={2560}
+            height={1600}
             priority
             sizes="(min-width: 1024px) 62vw, 125vw"
             className="h-auto w-full"

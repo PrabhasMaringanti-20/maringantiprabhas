@@ -50,12 +50,14 @@ export default function Work() {
             picture={
               <div className="lift flex h-[380px] items-start justify-center gap-8 px-5 pt-9 sm:h-[440px] md:aspect-[2.3] md:h-auto md:px-12 md:pt-12">
                 <Image
+                  quality={90}
                   {...events.screens[1]}
                   alt={events.screens[1].alt}
                   sizes="(min-width: 768px) 22vw, 232px"
                   className="h-auto w-[232px] flex-none rounded-[18px] md:w-[21%]"
                 />
                 <Image
+                  quality={90}
                   {...events.screens[0]}
                   alt={events.screens[0].alt}
                   sizes="70vw"
@@ -70,6 +72,7 @@ export default function Work() {
             picture={
               <div className="lift h-[330px] pt-9 pl-6 md:h-[clamp(360px,34vw,520px)] md:pt-12 md:pl-12">
                 <Image
+                  quality={90}
                   {...desk.screens[0]}
                   alt={desk.screens[0].alt}
                   sizes="(min-width: 768px) 75vw, 190vw"
@@ -84,6 +87,7 @@ export default function Work() {
             picture={
               <div className="lift flex h-[400px] justify-center pt-9 md:h-[clamp(360px,34vw,520px)] md:pt-12">
                 <Image
+                  quality={90}
                   {...wardrobe.screens[0]}
                   alt={wardrobe.screens[0].alt}
                   sizes="260px"

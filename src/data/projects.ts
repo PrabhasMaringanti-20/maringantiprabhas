@@ -47,14 +47,14 @@ export type Project = {
 const web = (name: string, alt: string): Screen => ({
   src: `/projects/${name}.webp`,
   alt,
-  width: 1440,
-  height: 900,
+  width: 2560,
+  height: 1600,
 });
 const helpdesk = (name: string, alt: string): Screen => ({
   src: `/projects/helpdesk-${name}.webp`,
   alt,
-  width: 1920,
-  height: 1267,
+  width: 2880,
+  height: 1900,
 });
 const phone = (name: string, alt: string): Screen => ({
   src: `/projects/${name}.webp`,
@@ -62,6 +62,7 @@ const phone = (name: string, alt: string): Screen => ({
   width: 780,
   height: 1688,
 });
+const phoneHd = (name: string, alt: string): Screen => ({ ...phone(name, alt), width: 1170, height: 2532 });
 const wardrobe = (name: string, alt: string): Screen => ({
   src: `/projects/wardrobe-${name}.webp`,
   alt,
@@ -71,8 +72,8 @@ const wardrobe = (name: string, alt: string): Screen => ({
 const poster = (name: string, alt: string): Screen => ({
   src: `/projects/movie-${name}.webp`,
   alt,
-  width: 360,
-  height: 450,
+  width: 1080,
+  height: 1350,
 });
 
 export const projects: Project[] = [
@@ -105,12 +106,12 @@ export const projects: Project[] = [
     liveUrl: 'https://eventradar-india.pages.dev',
     screens: [
       web('eventradar-map', 'EventRadar map of India with the number of events in each city'),
-      phone('eventradar-phone-plan', 'EventRadar on a phone, showing a day plan with two events'),
+      phoneHd('eventradar-phone-plan', 'EventRadar on a phone, showing a day plan with three events'),
       web('eventradar-home', 'EventRadar home page with a sentence to choose a day, a city and a kind of event'),
       web('eventradar-event', 'A single event page in EventRadar'),
-      phone('eventradar-phone-discover', 'EventRadar discover screen on a phone'),
-      phone('eventradar-phone-explore', 'EventRadar event list on a phone'),
-      phone('eventradar-phone-map', 'EventRadar map on a phone'),
+      phoneHd('eventradar-phone-discover', 'EventRadar discover screen on a phone'),
+      phoneHd('eventradar-phone-explore', 'EventRadar event list on a phone'),
+      phoneHd('eventradar-phone-map', 'EventRadar map on a phone'),
     ],
   },
   {
@@ -252,8 +253,8 @@ export const projects: Project[] = [
       {
         src: '/projects/vet-ai-idea.webp',
         alt: 'The VET-AI form with a business idea and a slider for how strict the review should be',
-        width: 1280,
-        height: 810,
+        width: 2394,
+        height: 1758,
       },
     ],
   },

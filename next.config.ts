@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Screenshots hold small text, which the default quality of 75 softens.
+  images: { qualities: [75, 90] },
 };
 
 export default nextConfig;

@@ -50,6 +50,7 @@ function FullSize({
       className={`block min-w-0 ${className}`}
     >
       <Image
+        quality={90}
         {...screen}
         alt={screen.alt}
         sizes={sizes}
@@ -137,7 +138,7 @@ export default async function ProjectPage({ params }: Props) {
                 key={s.src}
                 screen={s}
                 priority={i === 0}
-                sizes={isTall(s) ? '(min-width: 768px) 290px, 45vw' : '(min-width: 1100px) 1100px, 92vw'}
+                sizes={isTall(s) ? '(min-width: 768px) 290px, 45vw' : '(min-width: 1440px) 1312px, 92vw'}
                 className={
                   isTall(s)
                     ? 'w-[calc(50%-6px)] max-w-[290px] rounded-[14px] sm:w-full md:rounded-[22px]'
@@ -213,7 +214,7 @@ export default async function ProjectPage({ params }: Props) {
                 <FullSize
                   key={s.src}
                   screen={s}
-                  sizes="(min-width: 768px) 50vw, 92vw"
+                  sizes="92vw"
                   className={`rounded-[10px] ${
                     // an odd one out takes the whole row rather than leaving a hole
                     restWide.length % 2 === 1 && i === 0 ? 'md:col-span-2' : ''
