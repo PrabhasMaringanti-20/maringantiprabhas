@@ -1,19 +1,19 @@
 # Maringanti Prabhas — Portfolio
 
-The source of my personal site. A single-page portfolio built as a demonstration of the
-work it describes: typed content, real deployments, verified links, and no invented claims.
+The source of my personal site: a home page that leads with product screens, and one page per
+project with the problem, what I built, how it works and real screenshots.
 
-**Live:** _(set once deployed)_
+**Live:** https://maringantiprabhas.vercel.app
 
 ## Stack
 
 | Layer | Choice |
 | --- | --- |
-| Framework | Next.js 15 (App Router) · React 19 |
+| Framework | Next.js 15 (App Router), React 19 |
 | Language | TypeScript, strict |
-| Styling | Tailwind CSS v4 with runtime CSS-variable tokens |
-| Type | Clash Display + Satoshi, self-hosted as woff2 |
-| Icons | simple-icons brand marks, inlined as paths |
+| Styling | Tailwind CSS v4 with CSS-variable tokens |
+| Type | Satoshi, self-hosted as woff2 |
+| Icons | Lucide paths, inlined |
 | Hosting | Vercel |
 
 ## Running it
@@ -36,33 +36,30 @@ npm run lint
 
 ## How content is organised
 
-All content is typed and lives in one place per concern, so nothing is scattered through
-components:
+All content is typed and lives in one place per concern:
 
-- `src/data/projects.ts` — every project, including each GitHub and live URL. A project
-  without a deployment is `status: 'source'` and never renders a demo button.
-- `src/data/experience.ts` — roles, straight from the resume.
-- `src/data/skills.ts` — grouped technologies. No proficiency scores, deliberately.
-- `src/data/journey.ts` — timeline, education, award, certification.
-- `src/lib/site.ts` — name, contact details, section order.
+- `src/data/projects.ts`: every project, its links, text and screenshots. The home page, the
+  project pages and the sitemap are all built from it.
+- `src/data/experience.ts`: roles, straight from the resume.
+- `src/data/skills.ts`: grouped technologies, without proficiency scores.
+- `src/data/credentials.ts`: education, award, certification.
+- `src/lib/site.ts`: name, headline, contact details, header links.
 
-## Design system
+### Adding a project
 
-Both themes are defined as CSS variables in `src/app/globals.css` and exposed to Tailwind
-through `@theme inline`. Light is the default; dark applies on `prefers-color-scheme`
-unless the visitor pinned light, and on an explicit `data-theme="dark"`. Every colour is
-referenced through a token, so both themes always resolve as a complete set.
+1. Put its screenshots in `public/projects` as WebP.
+2. Add an entry to `src/data/projects.ts`. Use `tier: 'more'` for the list. The three `lead`
+   projects have hand-set pictures in `src/components/Work.tsx`.
+3. Set `liveUrl` and `githubUrl` only when they are public.
 
-Note: the `next/font` variables must sit on `<html>`, not `<body>` — Tailwind resolves
-`--font-sans` at `:root`, and a variable defined only on `<body>` silently falls back to
-system fonts.
+## Design
 
-## Accessibility
+White page, one blue, colour in the project panels. Both themes are CSS variables in
+`src/app/globals.css`. Dark follows the system unless the visitor chooses a theme.
 
-Text and UI colours meet WCAG AA in both themes (measured, not assumed). The page ships a
-skip link, a single `h1`, real `tablist` and `aria-expanded` semantics, `inert` on
-collapsed panels, visible focus rings, and honours `prefers-reduced-motion` — which
-disables the pointer effects, the reveals and the architecture pulse.
+The layout is checked at 320, 360, 390, 768, 1024 and 1440 px with no sideways scroll, and every
+link and button is at least 44 px. There is a skip link, visible focus and support for
+reduced motion.
 
 ## Licence
 

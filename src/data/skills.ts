@@ -1,68 +1,58 @@
-/** Exactly the skills listed on the resume, grouped as the resume groups them.
- *  No proficiency scores — a number neither of us could defend is worse than
- *  no number at all. `slug` maps to an official brand mark; omit it where no
- *  official logo exists and the tile falls back to a monogram. */
-
-export type Skill = { name: string; slug?: string; mono?: string };
+/** The skills on the resume, grouped the same way. No proficiency scores. */
 
 export type SkillGroup = {
   id: string;
   label: string;
-  blurb: string;
-  skills: Skill[];
+  skills: string[];
 };
 
 export const skillGroups: SkillGroup[] = [
   {
     id: 'ai',
-    label: 'AI & GenAI',
-    blurb: 'Shipped in production across the helpdesk, VET-AI and Mentor Hub.',
+    label: 'AI',
     skills: [
-      { name: 'Python', slug: 'python' },
-      { name: 'OpenAI API', slug: 'openai' },
-      { name: 'LangChain', slug: 'langchain' },
-      { name: 'Gemini AI', slug: 'googlegemini' },
-      { name: 'Hugging Face', slug: 'huggingface' },
-      { name: 'Prompt Engineering', mono: 'PE' },
+      'Python',
+      'OpenAI API',
+      'LangChain',
+      'Gemini AI',
+      'Hugging Face',
+      'Prompt Engineering',
     ],
   },
   {
     id: 'backend',
     label: 'Backend',
-    blurb: 'The Cognizant stack — and the stack behind RoyalBank.',
     skills: [
-      { name: 'C#', slug: 'csharp' },
-      { name: 'ASP.NET Core MVC', slug: 'dotnet' },
-      { name: 'Entity Framework Core', mono: 'EF' },
-      { name: 'ADO.NET', mono: 'AD' },
-      { name: 'RESTful APIs', mono: 'API' },
+      'C#',
+      'ASP.NET Core MVC',
+      'Entity Framework Core',
+      'ADO.NET',
+      'RESTful APIs',
     ],
   },
   {
     id: 'frontend',
     label: 'Frontend',
-    blurb: 'Every deployed front end in my work is React and Tailwind.',
     skills: [
-      { name: 'React.js', slug: 'react' },
-      { name: 'JavaScript ES6+', slug: 'javascript' },
-      { name: 'HTML5', slug: 'html5' },
-      { name: 'CSS3', slug: 'css' },
-      { name: 'Tailwind CSS', slug: 'tailwindcss' },
-      { name: 'Bootstrap', slug: 'bootstrap' },
-      { name: 'Figma', slug: 'figma' },
+      'React.js',
+      'JavaScript ES6+',
+      'HTML5',
+      'CSS3',
+      'Tailwind CSS',
+      'Bootstrap',
+      'Figma',
     ],
   },
   {
     id: 'data',
-    label: 'Databases & Tools',
-    blurb: 'PostgreSQL backs the helpdesk; SQL Server backs the banking work.',
+    label: 'Databases and tools',
     skills: [
-      { name: 'SQL Server', slug: 'microsoftsqlserver' },
-      { name: 'PostgreSQL', slug: 'postgresql' },
-      { name: 'MySQL', slug: 'mysql' },
-      { name: 'Git', slug: 'git' },
-      { name: 'Docker', slug: 'docker' },
-      { name: 'Postman', slug: 'postman' },
+      'SQL Server',
+      'PostgreSQL',
+      'MySQL',
+      'Git',
+      'Docker',
+      'Postman',
     ],
   },
 ];

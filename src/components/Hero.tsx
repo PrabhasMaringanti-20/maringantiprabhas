@@ -1,83 +1,42 @@
+import Image from 'next/image';
+import Link from 'next/link';
 import { site } from '@/lib/site';
-import Constellation from './Constellation';
-import EmailAction from './EmailAction';
-import Icon from './Icon';
-
-const ease = 'cubic-bezier(.2,.8,.2,1)';
-const enter = (delay: string) => `fade-up .7s ${ease} ${delay} both`;
 
 export default function Hero() {
   return (
-    <section
-      id="top"
-      className="relative mx-auto flex min-h-[92svh] max-w-6xl flex-col justify-center px-6 pb-24 pt-32"
-    >
-      <Constellation />
-
-      <div className="relative z-10 xl:max-w-[56%]">
-        <p
-          className="eyebrow mb-5 inline-flex items-center gap-2.5 rounded-full border border-accent-line bg-accent-wash px-4 py-2"
-          style={{ animation: enter('0s') }}
-        >
-          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
-          {site.role}
-        </p>
-
-        <h1
-          className="max-w-[12ch] text-[clamp(46px,7.4vw,92px)] font-bold leading-[0.94] tracking-[-0.035em]"
-          style={{ animation: enter('.08s') }}
-        >
-          I build things that{' '}
-          <span className="gradient-text">hold&nbsp;up.</span>
-        </h1>
-
-        <p
-          className="mt-6 max-w-[46ch] text-[19.5px] leading-relaxed text-ink-2"
-          style={{ animation: enter('.16s') }}
-        >
-          {site.summary}
-        </p>
-
-        <p
-          className="mt-4 max-w-[46ch] text-[16px] italic text-ink-3"
-          style={{ animation: enter('.22s') }}
-        >
-          {site.friendly}
-        </p>
-
-        <div
-          className="mt-8 flex flex-wrap items-center gap-3"
-          style={{ animation: enter('.3s') }}
-        >
-          <a
-            href="#work"
-            className="inline-flex items-center gap-2.5 rounded-full bg-accent px-7 py-4 text-[16px] font-bold text-on-accent shadow-[var(--btn-glow)]"
-            >
-            Explore my work
-            <Icon name="arrow" className="h-4 w-4" />
-          </a>
-
-          <EmailAction variant="quiet" label="Email" />
-
-          <a
-            href={site.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-2.5 py-4 text-[15.5px] font-medium text-ink-2 transition-colors hover:text-ink"
-          >
-            <Icon name="github" className="h-4 w-4" />
-            GitHub
-          </a>
-          <a
-            href={site.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-2.5 py-4 text-[15.5px] font-medium text-ink-2 transition-colors hover:text-ink"
-          >
-            <Icon name="linkedin" className="h-4 w-4" />
-            LinkedIn
-          </a>
+    <section className="overflow-hidden">
+      <div className="shell grid grid-cols-1 items-center gap-x-12 gap-y-10 pt-8 pb-4 md:pt-12 lg:min-h-[min(calc(100svh-120px),780px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pt-4">
+        <div>
+          <h1 className="max-w-[14ch] text-[clamp(38px,5.3vw,76px)] leading-[1.03] tracking-[-0.03em]">
+            {site.headline}
+          </h1>
+          <p className="mt-6 max-w-[40ch] text-[18px] text-ink-2 md:text-[20px]">{site.summary}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/#work" className="btn btn-primary">
+              See the work
+            </Link>
+            <a href={site.resume} className="btn btn-quiet">
+              Resume
+            </a>
+          </div>
         </div>
+
+        {/* The screen is wider than its column and runs off the right edge. */}
+        <Link
+          href="/work/eventradar-india"
+          aria-label="EventRadar India, read the story"
+          className="hero-screen block w-[132%] overflow-hidden rounded-[16px] sm:w-[115%] lg:w-[138%]"
+        >
+          <Image
+            src="/projects/eventradar-home.webp"
+            alt="EventRadar home page: I’m free on Saturday in all of India, show me anything"
+            width={1440}
+            height={900}
+            priority
+            sizes="(min-width: 1024px) 62vw, 125vw"
+            className="h-auto w-full"
+          />
+        </Link>
       </div>
     </section>
   );

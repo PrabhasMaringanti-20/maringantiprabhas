@@ -1,51 +1,40 @@
 import { site } from '@/lib/site';
-import Icon from './Icon';
+import EmailAction from './EmailAction';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="font-display text-[17px] font-bold tracking-tight text-ink">
-            {site.name}
-            <span className="text-accent">.</span>
-          </p>
-          <p className="mt-1 text-[14.5px] text-ink-2">{site.role}</p>
-        </div>
-
-        <nav aria-label="Elsewhere" className="flex items-center gap-2">
+    <footer id="contact" className="on-blue mt-24 bg-accent text-white md:mt-36">
+      <div className="shell pt-14 pb-10 md:pt-24">
+        <h2 className="max-w-[17ch] text-[clamp(32px,4.4vw,60px)]">
+          Have a role or a project in mind? Write to me
+        </h2>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <EmailAction />
           <a
-            href={`mailto:${site.email}`}
-            aria-label="Email"
-            title="Email"
-            className="grid h-10 w-10 place-items-center rounded-full border border-line-2 bg-card text-ink-2 transition-colors hover:text-ink"
+            href={site.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-on-blue"
           >
-            <Icon name="mail" className="h-[17px] w-[17px]" />
+            LinkedIn
           </a>
           <a
             href={site.github}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub"
-            title="GitHub"
-            className="grid h-10 w-10 place-items-center rounded-full border border-line-2 bg-card text-ink-2 transition-colors hover:text-ink"
+            className="btn btn-on-blue"
           >
-            <Icon name="github" className="h-[17px] w-[17px]" />
+            GitHub
           </a>
-          <a
-            href={site.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            title="LinkedIn"
-            className="grid h-10 w-10 place-items-center rounded-full border border-line-2 bg-card text-ink-2 transition-colors hover:text-ink"
-          >
-            <Icon name="linkedin" className="h-[17px] w-[17px]" />
+          <a href={site.resume} className="btn btn-on-blue">
+            Resume
           </a>
-        </nav>
-
-        <p className="font-mono text-[11.5px] text-ink-3">
-          &copy; {new Date().getFullYear()} {site.name}
+        </div>
+        <p className="mt-16 flex flex-wrap justify-between gap-x-8 gap-y-1 text-[16px] md:mt-24">
+          <span>
+            © {new Date().getFullYear()} {site.name}
+          </span>
+          <span>{site.location}</span>
         </p>
       </div>
     </footer>

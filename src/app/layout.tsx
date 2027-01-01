@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 import { site } from '@/lib/site';
 import './globals.css';
 
@@ -10,24 +12,14 @@ const satoshi = localFont({
     { path: './fonts/Satoshi-Regular.woff2', weight: '400', style: 'normal' },
     { path: './fonts/Satoshi-Medium.woff2', weight: '500', style: 'normal' },
     { path: './fonts/Satoshi-Bold.woff2', weight: '700', style: 'normal' },
-    { path: './fonts/Satoshi-Black.woff2', weight: '900', style: 'normal' },
-  ],
-});
-
-const clash = localFont({
-  variable: '--font-clash',
-  display: 'swap',
-  src: [
-    { path: './fonts/ClashDisplay-Semibold.woff2', weight: '600', style: 'normal' },
-    { path: './fonts/ClashDisplay-Bold.woff2', weight: '700', style: 'normal' },
   ],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.role}`,
-    template: `%s — ${site.name}`,
+    default: `${site.name}, ${site.role.toLowerCase()}`,
+    template: `%s, ${site.name}`,
   },
   description: site.summary,
   authors: [{ name: site.name, url: site.url }],
@@ -51,12 +43,12 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name}, ${site.role.toLowerCase()}`,
     description: site.summary,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name}, ${site.role.toLowerCase()}`,
     description: site.summary,
   },
   robots: { index: true, follow: true },
@@ -66,8 +58,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbfcfe' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0e18' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#111318' },
   ],
 };
 
@@ -116,10 +108,10 @@ const personSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // The font variables must live on <html>: Tailwind resolves --font-sans /
-    // --font-display at :root, so a variable defined only on <body> would be
+    // The font variables must live on <html>: Tailwind resolves --font-sans
+    // at :root, so a variable defined only on <body> would be
     // undefined at that point and the whole family would fall back to system.
-    <html lang="en" className={`${satoshi.variable} ${clash.variable}`} suppressHydrationWarning>
+    <html lang="en" className={satoshi.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <script
@@ -127,7 +119,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <a
+          href="#main"
+          className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
+        >
+          Skip to content
+        </a>
+        <Header />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

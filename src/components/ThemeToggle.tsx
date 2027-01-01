@@ -39,11 +39,11 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       onClick={toggle}
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      className={`grid h-10 w-10 flex-none place-items-center rounded-full border border-line-2 bg-card text-ink-2 transition-colors hover:text-ink ${className}`}
+      className={`grid h-11 w-11 flex-none place-items-center rounded-[10px] text-ink-2 transition-colors hover:bg-hover hover:text-ink ${className}`}
     >
       {/* invisible until mounted so we never flash the wrong glyph */}
       <span className={ready ? 'opacity-100' : 'opacity-0'}>
-        <Icon name={theme === 'dark' ? 'sun' : 'moon'} className="h-[17px] w-[17px]" />
+        <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
       </span>
     </button>
   );

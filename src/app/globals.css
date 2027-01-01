@@ -1,189 +1,109 @@
 @import 'tailwindcss';
 
 /* ==========================================================================
-   Daylight — design tokens
-   Light is the default. Dark is applied when the OS asks for it (unless the
-   visitor pinned light) and whenever [data-theme="dark"] is set explicitly.
-   Every colour below is referenced through a token; nothing is hard-coded in
-   a component, so both themes always resolve as a complete set.
+   Design tokens
+   White page, one blue. Colour belongs to the project panels, not the chrome.
+   Dark applies when the OS asks for it (unless the visitor pinned light) and
+   whenever [data-theme="dark"] is set. Components only use these tokens.
    ========================================================================== */
 
 :root {
-  --bg: #fbfcfe;
+  color-scheme: light;
+  --bg: #ffffff;
   --card: #ffffff;
-  --ink: #0a0d14;
-  --ink-2: #4a5266;
-  --ink-3: #69718a;
-  --line: #e7ebf3;
-  --line-2: #d5dbe8;
+  --ink: #111318;
+  --ink-2: #565b66;
+  --line: #e3e5ea;
+  --line-2: #c9cdd6;
+  --hover: #f3f4f7;
 
   --accent: #2f5bff;
-  --accent-soft: rgb(47 91 255 / 0.09);
-  --accent-ring: rgb(47 91 255 / 0.5);
-  --accent-line: rgb(47 91 255 / 0.28);
-  --accent-wash: rgb(47 91 255 / 0.045);
-
-  --aqua: #12c7b4;
-  --warm: #ff9a5b;
-  --live: #00915f;
-
-  --on-ink: #ffffff;
+  --accent-hover: #2348d8;
   --on-accent: #ffffff;
+  --link: #2850e0;
 
-  --glow-1: rgb(47 91 255 / 0.42);
-  --glow-2: rgb(18 199 180 / 0.38);
-  --glow-3: rgb(255 154 91 / 0.36);
-  --glow-track: rgb(47 91 255 / 0.28);
-  --dot-grid: rgb(47 91 255 / 0.09);
-  --blob-opacity: 0.85;
-  --band: linear-gradient(180deg, transparent, rgb(47 91 255 / 0.055) 18%, rgb(18 199 180 / 0.06) 82%, transparent);
-  --grad-1: #2f5bff;
-  --grad-2: #0b8378;
-  --grad-3: #b8541f;
-
-  --shadow: 0 1px 2px rgb(16 24 48 / 0.04), 0 8px 24px -12px rgb(16 24 48 / 0.14);
-  --shadow-lg: 0 2px 6px rgb(16 24 48 / 0.05), 0 24px 60px -24px rgb(16 24 48 / 0.24);
-  --btn-glow: 0 8px 22px -8px rgb(47 91 255 / 0.66);
-  --mg-bg: linear-gradient(140deg, #eef2ff, #e6fbf8);
+  /* project panels */
+  --panel-night: #16181d;
+  --panel-lilac: #dad7fa;
+  --panel-butter: #ffdf9e;
+  --panel-sand: #f1eadb;
+  --panel-mist: #e4e9f5;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #0a0e18;
-    --card: #131a2a;
-    --ink: #eef2fb;
-    --ink-2: #a3aec6;
-    --ink-3: #808ca8;
-    --line: #212942;
-    --line-2: #323c57;
-
-    --accent: #6c8cff;
-    --accent-soft: rgb(108 140 255 / 0.14);
-    --accent-ring: rgb(108 140 255 / 0.6);
-    --accent-line: rgb(108 140 255 / 0.36);
-    --accent-wash: rgb(108 140 255 / 0.07);
-
-    --aqua: #2ad9c6;
-    --warm: #ffae79;
-    --live: #2dd69a;
-
-    --on-ink: #0a0e18;
-    --on-accent: #0a0e18;
-
-    --glow-1: rgb(76 110 255 / 0.46);
-    --glow-2: rgb(18 199 180 / 0.3);
-    --glow-3: rgb(255 154 91 / 0.24);
-    --glow-track: rgb(108 140 255 / 0.32);
-    --dot-grid: rgb(140 170 255 / 0.1);
-    --blob-opacity: 0.9;
-    --band: linear-gradient(180deg, transparent, rgb(108 140 255 / 0.07) 18%, rgb(42 217 198 / 0.06) 82%, transparent);
-  --grad-1: #6c8cff;
-  --grad-2: #2ad9c6;
-  --grad-3: #ffae79;
-    --grad-1: #6c8cff;
-    --grad-2: #2ad9c6;
-    --grad-3: #ffae79;
-
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.62);
-    --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.45), 0 24px 60px -24px rgb(0 0 0 / 0.8);
-    --btn-glow: 0 8px 26px -8px rgb(108 140 255 / 0.6);
-    --mg-bg: linear-gradient(140deg, #1b2540, #0f2e33);
+    color-scheme: dark;
+    --bg: #111318;
+    --card: #1b1e25;
+    --ink: #f2f3f5;
+    --ink-2: #a9aeb9;
+    --line: #2a2e37;
+    --line-2: #444a57;
+    --hover: #1f232b;
+    --link: #9db1ff;
+    --panel-night: #22262f;
   }
 }
 
 :root[data-theme='dark'] {
-  --bg: #0a0e18;
-  --card: #131a2a;
-  --ink: #eef2fb;
-  --ink-2: #a3aec6;
-  --ink-3: #808ca8;
-  --line: #212942;
-  --line-2: #323c57;
-
-  --accent: #6c8cff;
-  --accent-soft: rgb(108 140 255 / 0.14);
-  --accent-ring: rgb(108 140 255 / 0.6);
-  --accent-line: rgb(108 140 255 / 0.36);
-  --accent-wash: rgb(108 140 255 / 0.07);
-
-  --aqua: #2ad9c6;
-  --warm: #ffae79;
-  --live: #2dd69a;
-
-  --on-ink: #0a0e18;
-  --on-accent: #0a0e18;
-
-  --glow-1: rgb(76 110 255 / 0.46);
-  --glow-2: rgb(18 199 180 / 0.3);
-  --glow-3: rgb(255 154 91 / 0.24);
-  --glow-track: rgb(108 140 255 / 0.32);
-  --dot-grid: rgb(140 170 255 / 0.1);
-  --blob-opacity: 0.9;
-  --band: linear-gradient(180deg, transparent, rgb(108 140 255 / 0.07) 18%, rgb(42 217 198 / 0.06) 82%, transparent);
-  --grad-1: #6c8cff;
-  --grad-2: #2ad9c6;
-  --grad-3: #ffae79;
-
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.62);
-  --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.45), 0 24px 60px -24px rgb(0 0 0 / 0.8);
-  --btn-glow: 0 8px 26px -8px rgb(108 140 255 / 0.6);
-  --mg-bg: linear-gradient(140deg, #1b2540, #0f2e33);
+  color-scheme: dark;
+  --bg: #111318;
+  --card: #1b1e25;
+  --ink: #f2f3f5;
+  --ink-2: #a9aeb9;
+  --line: #2a2e37;
+  --line-2: #444a57;
+  --hover: #1f232b;
+  --link: #9db1ff;
+  --panel-night: #22262f;
 }
 
-/* Expose the runtime tokens to Tailwind utilities (bg-card, text-ink-2, …). */
+/* Expose the runtime tokens to Tailwind utilities (bg-card, text-ink-2, ...). */
 @theme inline {
   --color-bg: var(--bg);
   --color-card: var(--card);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
   --color-line: var(--line);
   --color-line-2: var(--line-2);
+  --color-hover: var(--hover);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
-  --color-accent-wash: var(--accent-wash);
-  --color-aqua: var(--aqua);
-  --color-warm: var(--warm);
-  --color-live: var(--live);
-  --color-on-ink: var(--on-ink);
+  --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
+  --color-link: var(--link);
 
   --font-sans: var(--font-satoshi), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-clash), system-ui, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
-
-  --shadow-soft: var(--shadow);
-  --shadow-tall: var(--shadow-lg);
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-
-/* -------------------------------------------------------------------------- */
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* the sticky nav must not cover the heading it scrolls to */
-    scroll-padding-top: 96px;
+    /* the sticky header must not cover the heading it scrolls to */
+    scroll-padding-top: 88px;
+    scrollbar-color: var(--line-2) var(--bg);
   }
 
   body {
     background-color: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 17.5px;
-    line-height: 1.68;
+    font-size: 17px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    transition: background-color 0.45s ease, color 0.45s ease;
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
     text-wrap: balance;
-    color: var(--ink);
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -192,34 +112,116 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--link);
     outline-offset: 3px;
     border-radius: 4px;
   }
-}
 
-@layer utilities {
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-weight: 500;
+  /* the contact band is already blue, so its focus ring is white */
+  .on-blue :focus-visible {
+    outline-color: #ffffff;
   }
 }
 
-/* --------------------------------- motion --------------------------------- */
+@layer components {
+  /* one page gutter: 20px on phones, wider as there is room */
+  .shell {
+    margin-inline: auto;
+    max-width: 1440px;
+    padding-inline: clamp(20px, 5vw, 72px);
+  }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  .btn {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-weight: 500;
+    transition:
+      background-color 0.18s,
+      border-color 0.18s,
+      transform 0.12s;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+  .btn-quiet {
+    border-color: var(--line-2);
+  }
+  .btn-quiet:hover {
+    background: var(--hover);
+  }
+  .btn-white {
+    background: #ffffff;
+    color: #111318;
+  }
+  .btn-white:hover {
+    background: #e7ecff;
+  }
+  .btn-on-blue {
+    border-color: rgb(255 255 255 / 0.7);
+    color: #ffffff;
+  }
+  .btn-on-blue:hover {
+    background: rgb(0 0 0 / 0.14);
+  }
+
+  .text-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 6px;
+    color: var(--link);
+    font-weight: 500;
+    text-underline-offset: 4px;
+  }
+  .text-link:hover {
+    text-decoration: underline;
+  }
+
+  /* a product screen resting on a project panel */
+  .screen {
+    box-shadow:
+      0 1px 2px rgb(17 19 24 / 0.08),
+      0 16px 40px -16px rgb(17 19 24 / 0.3);
+  }
 }
-.reveal[data-in='true'] {
-  opacity: 1;
-  transform: none;
+
+/* The one authored entrance: the product screen slides in beside the headline. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-screen {
+    animation: screen-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes screen-in {
+    from {
+      clip-path: inset(0 0 0 14% round 16px);
+      transform: translateX(32px);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 16px);
+      transform: none;
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift {
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .group:hover .lift {
+    transform: translateY(-6px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -229,140 +231,6 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* The cursor ring. Sizing lives here rather than in utility classes so the
-   hover state can't be dropped by the class scanner. */
-
-/* one orchestrated entrance for the hero; everything else reveals on scroll */
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Skill tiles: lift on hover, and stagger in when the category changes. */
-.skill-tile {
-  animation: tile-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
-.skill-tile:hover {
-  transform: translateY(-7px);
-  border-color: var(--line-2);
-  box-shadow: var(--shadow-lg) !important;
-}
-@keyframes tile-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .skill-tile {
-    animation: none;
-  }
-  .skill-tile:hover {
-    transform: none;
-  }
-}
-
-/* A single pulse travelling the architecture connector. */
-.flow-pulse {
-  animation: flow-travel 3.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-}
-@keyframes flow-travel {
-  0% {
-    top: -10%;
-    opacity: 0;
-  }
-  15%,
-  75% {
-    opacity: 1;
-  }
-  100% {
-    top: 100%;
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .flow-pulse {
-    display: none;
-  }
-}
-
-/* Contact destination cards lift toward the pointer. */
-.contact-card {
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease;
-}
-.contact-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent-line);
-}
-@media (prefers-reduced-motion: reduce) {
-  .contact-card:hover {
-    transform: none;
-  }
-}
-
-/* ------------------------------ colour accents ----------------------------- */
-
-/* The one gradient on the page, on the phrase the headline turns on. */
-.gradient-text {
-  background: linear-gradient(100deg, var(--grad-1) 6%, var(--grad-2) 58%, var(--grad-3) 104%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-/* A full-bleed wash behind alternating sections, so the page is not one
-   uninterrupted sheet of white. */
-.band {
-  background: var(--band);
-}
-
-/* Each credential card carries its own hue rather than four identical whites. */
-.hued {
-  position: relative;
-  overflow: hidden;
-}
-.hued::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0.09;
-  background: radial-gradient(150px 90px at 15% 0%, var(--hue), transparent 70%);
-  pointer-events: none;
-}
-
-/* Skill tiles keep a trace of their brand colour at rest, not only on hover. */
-.skill-tile::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0.07;
-  transition: opacity 0.3s ease;
-  background: radial-gradient(130px 80px at 50% 0%, var(--tile-glow), transparent 72%);
-  pointer-events: none;
-}
-.skill-tile:hover::after {
-  opacity: 0.16;
 }
